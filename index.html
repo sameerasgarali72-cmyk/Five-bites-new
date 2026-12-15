@@ -2,16 +2,156 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FIVE BITES | BREAK 10</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e31837">
+  <title>FIVE BITES | Break 10</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>FIVE BITES</h1>
-    <p>THE OFFICIAL BREAK 10 CLUB</p>
+
+<header class="site-header">
+  <a class="brand" href="#home">FIVE <span>BITES</span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+  <nav class="navigation" id="navigation">
+    <a href="#home">Home</a>
+    <a href="#crew">The Crew</a>
+    <a href="#menu">Menu</a>
+    <a href="#treat">Treat Draw</a>
+    <a href="#expenses">Expenses</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="eyebrow">THE BREAK 10 CLUB</p>
+      <h1>FIVE BITES.<br><span>ONE TABLE.</span></h1>
+      <p class="hero-description">Good food starts with good company.</p>
+      <a class="button button-red" href="#menu">EXPLORE MENU</a>
+    </div>
+    <div class="hero-mark">5<span>.</span></div>
+  </section>
+
+  <section class="section" id="crew">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">THE PEOPLE</p>
+        <h2>Meet the crew</h2>
+      </div>
+      <span class="section-count">01 / CREW</span>
+    </div>
+    <div class="crew-grid" id="crewList"></div>
+  </section>
+
+  <section class="section menu-section" id="menu">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">FRESH FROM THE MENU</p>
+        <h2>Break-time menu</h2>
+      </div>
+      <span class="section-count">02 / MENU</span>
+    </div>
+    <div class="menu-grid" id="menuList"></div>
+
+    <div class="add-item-panel">
+      <h3>Add a menu item</h3>
+      <div class="inline-form">
+        <input id="newItemName" type="text" placeholder="Item name">
+        <input id="newItemPrice" type="number" min="1" step="0.01" placeholder="Price ₹">
+        <button class="button button-red" id="addItemBtn">ADD ITEM</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section treat-section" id="treat">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">LET FATE DECIDE</p>
+        <h2>Who's treating today?</h2>
+      </div>
+      <span class="section-count">03 / TREAT</span>
+    </div>
+    <div class="treat-panel">
+      <p class="treat-label">TODAY'S LUCKY FRIEND</p>
+      <div class="winner" id="winner">READY?</div>
+      <p class="muted" id="drawStatus">Every friend gets one turn before the next cycle.</p>
+      <button class="button button-red" id="drawBtn">DRAW A NAME</button>
+      <button class="text-button" id="resetDrawBtn">Reset draw cycle</button>
+    </div>
+    <div class="history-panel">
+      <h3>Draw history</h3>
+      <div id="drawHistory" class="empty-state">No draws yet.</div>
+    </div>
+  </section>
+
+  <section class="section expense-section" id="expenses">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">KEEP THE BILL CLEAR</p>
+        <h2>Expense desk</h2>
+      </div>
+      <span class="section-count">04 / EXPENSES</span>
+    </div>
+
+    <div class="expense-form panel">
+      <h3>Record an expense</h3>
+      <div class="form-grid">
+        <div>
+          <label for="paidBy">Who paid?</label>
+          <select id="paidBy"></select>
+        </div>
+        <div>
+          <label for="expenseName">What was it for?</label>
+          <input id="expenseName" type="text" placeholder="e.g. Chai and medu vada">
+        </div>
+        <div>
+          <label for="expenseAmount">Amount (₹)</label>
+          <input id="expenseAmount" type="number" min="0.01" step="0.01" placeholder="e.g. 150">
+        </div>
+      </div>
+
+      <label class="split-label">Split between</label>
+      <div class="participant-list" id="participantList"></div>
+      <div class="form-actions">
+        <button class="button button-red" id="saveExpenseBtn">SAVE EXPENSE</button>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <p>TOTAL GROUP SPENDING</p>
+        <strong id="totalSpent">₹0</strong>
+      </div>
+      <div class="stat-card">
+        <p>TRANSACTIONS</p>
+        <strong id="totalTransactions">0</strong>
+      </div>
+    </div>
+
+    <div class="expense-bottom">
+      <div class="panel">
+        <div class="panel-heading">
+          <h3>Recent transactions</h3>
+          <button class="text-button" id="clearExpensesBtn">Clear all</button>
+        </div>
+        <div id="transactionList" class="empty-state">No expenses recorded yet.</div>
+      </div>
+      <div class="panel">
+        <h3>Who pays whom?</h3>
+        <p class="muted">Suggested settlements based on recorded expenses.</p>
+        <div id="settlementList" class="empty-state">Everyone is settled up.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <a class="brand" href="#home">FIVE <span>BITES</span></a>
+  <p>BREAK 10 · EST. FOR THE CREW</p>
+  <small>Records are currently saved on this device and browser.</small>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
