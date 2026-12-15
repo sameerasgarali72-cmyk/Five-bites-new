@@ -1,120 +1,55 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FIVE BITES | BREAK 10</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+<section class="section">
+    <div class="section-heading">
+        <span>04 / MONEY MATTERS</span>
+        <h2>EXPENSE DESK</h2>
+    </div>
 
-    <header class="topbar">
-        <div class="logo">FIVE<span>BITES</span></div>
-        <div class="break-tag">THE OFFICIAL BREAK 10 CLUB</div>
-    </header>
+    <div class="expense-box">
+        <p>GROUP SPENDING</p>
+        <h2>₹<span id="totalExpense">0</span></h2>
+        <p class="subtitle">Total recorded expenses</p>
+    </div>
 
-    <main class="container">
+    <div class="expense-form">
+        <h3>ADD NEW EXPENSE</h3>
 
-        <section class="welcome">
-            <div>
-                <p class="small-title">COLLEGE BREAK • 10:00 AM</p>
-                <h1>THE CREW<br>IS HUNGRY.</h1>
-                <p class="subtitle">Five friends. One break. Unlimited memories.</p>
-            </div>
-            <div class="break-number">05</div>
-        </section>
+        <label for="paidBy">WHO PAID?</label>
+        <select id="paidBy">
+            <option value="">Select a friend</option>
+            <option value="NADIM">Nadim</option>
+            <option value="MAAZ">Maaz</option>
+            <option value="MAHESH">Mahesh</option>
+            <option value="FAIZ">Faiz</option>
+            <option value="FARHAN">Farhan</option>
+        </select>
 
-        <section class="section">
-            <div class="section-heading">
-                <span>01 / THE CREW</span>
-                <h2>MEET THE CREW</h2>
-            </div>
+        <label for="expenseAmount">AMOUNT (₹)</label>
+        <input type="number" id="expenseAmount"
+            placeholder="Enter amount" min="1">
 
-            <div class="crew-grid">
-                <div class="crew-card admin">
-                    <span class="crew-number">01</span>
-                    <h3>NADIM</h3>
-                    <p>ADMIN</p>
-                </div>
+        <label for="expenseDescription">DESCRIPTION</label>
+        <input type="text" id="expenseDescription"
+            placeholder="Example: Chai, Medu Vada">
 
-                <div class="crew-card">
-                    <span class="crew-number">02</span>
-                    <h3>MAAZ</h3>
-                    <p>CREW MEMBER</p>
-                </div>
+        <label for="splitBetween">SPLIT BETWEEN</label>
+        <select id="splitBetween" multiple>
+            <option value="NADIM">Nadim</option>
+            <option value="MAAZ">Maaz</option>
+            <option value="MAHESH">Mahesh</option>
+            <option value="FAIZ">Faiz</option>
+            <option value="FARHAN">Farhan</option>
+        </select>
+        <p class="form-hint">Multiple friends select karne ke liye tap karo.</p>
 
-                <div class="crew-card">
-                    <span class="crew-number">03</span>
-                    <h3>MAHESH</h3>
-                    <p>CREW MEMBER</p>
-                </div>
+        <button id="addExpenseButton">ADD EXPENSE</button>
+        <p id="expenseMessage"></p>
+    </div>
 
-                <div class="crew-card">
-                    <span class="crew-number">04</span>
-                    <h3>FAIZ</h3>
-                    <p>CREW MEMBER</p>
-                </div>
-
-                <div class="crew-card">
-                    <span class="crew-number">05</span>
-                    <h3>FARHAN</h3>
-                    <p>CREW MEMBER</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="section">
-            <div class="section-heading">
-                <span>02 / TODAY'S BREAK</span>
-                <h2>BREAK MENU</h2>
-            </div>
-
-            <div class="menu-grid">
-                <div class="menu-card">
-                    <h3>MEDU VADA</h3>
-                    <p>₹35</p>
-                </div>
-                <div class="menu-card">
-                    <h3>CHAI</h3>
-                    <p>₹12</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="section">
-            <div class="section-heading">
-                <span>03 / THE FUN PART</span>
-                <h2>WHO'S TREATING?</h2>
-            </div>
-
-            <div class="treat-box">
-                <p>THE LUCKY ONE TODAY IS...</p>
-                <h2>?????</h2>
-                <button id="drawButton">PICK A NAME</button>
-            </div>
-        </section>
-
-        <section class="section">
-            <div class="section-heading">
-                <span>04 / MONEY MATTERS</span>
-                <h2>EXPENSE DESK</h2>
-            </div>
-
-            <div class="expense-box">
-                <p>GROUP SPENDING</p>
-                <h2>₹<span id="totalExpense">0</span></h2>
-                <p class="subtitle">Total recorded expenses</p>
-            </div>
-        </section>
-
-    </main>
-
-    <footer>
-        <h2>FIVE BITES.</h2>
-        <p>GOOD FOOD. GREAT FRIENDS. BREAK 10.</p>
-    </footer>
-
-    <script src="script.js"></script>
-</body>
-</html>
+    <div class="transactions">
+        <h3>RECENT TRANSACTIONS</h3>
+        <div id="transactionList">
+            <p>No expenses recorded yet.</p>
+        </div>
+    </div>
+</section>
