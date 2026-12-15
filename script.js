@@ -1,94 +1,125 @@
 
 // ===================================
-// FIVE BITES - JAVASCRIPT
+// FIVE BITES - EXPENSE SYSTEM
 // ===================================
 
-const crew = [
-    "NADIM",
-    "MAAZ",
-    "MAHESH",
-    "FAIZ",
-    "FARHAN"
-];
-
-const drawButton = document.getElementById("drawButton");
-const treatDisplay = document.querySelector(".treat-box h2");
-
-// Save and load draw history
-let drawHistory = JSON.parse(
-    localStorage.getItem("fiveBitesDrawHistory")
+let expenses = JSON.parse(
+    localStorage.getItem("fiveBitesExpenses")
 ) || [];
 
-// Keep only valid crew names
-drawHistory = drawHistory.filter(name => crew.includes(name));
+const paidBy = document.getElementById("paidBy");
+const expenseAmount = document.getElementById("expenseAmount");
+const expenseDescription = document.getElementById("expenseDescription");
+const splitBetween = document.getElementById("splitBetween");
+const addExpenseButton = document.getElementById("addExpenseButton");
+const totalExpense = document.getElementById("totalExpense");
+const transactionList = document.getElementById("transactionList");
+const expenseMessage = document.getElementById("expenseMessage");
 
-// Save history
-function saveDrawHistory() {
+function saveExpenses() {
     localStorage.setItem(
-        "fiveBitesDrawHistory",
-        JSON.stringify(drawHistory)
+        "fiveBitesExpenses",
+        JSON.stringify(expenses)
     );
 }
 
-// Select a random friend
-function pickLuckyFriend() {
+function renderExpenses() {
 
-    // All five have received a turn
-    if (drawHistory.length >= crew.length) {
-        treatDisplay.textContent = "ALL DONE!";
-        drawButton.textContent = "START NEW ROUND";
+    const total = expenses.reduce(
+        (sum, expense) => sum + expense.amount,
+        0
+    );
+
+    totalExpense.textContent = total.toFixed(2);
+
+    if (expenses.length === 0) {
+        transactionList.innerHTML =
+            "<p>No expenses recorded yet.</p>";
         return;
     }
 
-    // Find friends who have not received a turn
-    const remainingFriends = crew.filter(
-        name => !drawHistory.includes(name)
-    );
+    transactionList.innerHTML = "";
 
-    // Random selection
-    const randomIndex = Math.floor(
-        Math.random() * remainingFriends.length
-    );
+    [...expenses].reverse().forEach(expense => {
 
-    const luckyFriend = remainingFriends[randomIndex];
+        const item = document.createElement("div");
+        item.className = "transaction-item";
 
-    // Save selected friend
-    drawHistory.push(luckyFriend);
-    saveDrawHistory();
+        const info = document.createElement("div");
+        info.className = "transaction-info";
 
-    // Show result
-    treatDisplay.textContent = luckyFriend;
+        const title = document.createElement("h4");
+        title.textContent = expense.description;
 
-    drawButton.textContent =
-        drawHistory.length === crew.length
-            ? "ROUND COMPLETED"
-            : "PICK NEXT NAME";
+        const details = document.createElement("p");
+        details.textContent =
+            "Paid by " + expense.paidBy +
+            " • Split: " + expense.splitBetween.join(", ");
+
+        const amount = document.createElement("div");
+        amount.className = "transaction-amount";
+        amount.textContent = "₹" + expense.amount.toFixed(2);
+
+        info.appendChild(title);
+        info.appendChild(details);
+        item.appendChild(info);
+        item.appendChild(amount);
+
+        transactionList.appendChild(item);
+    });
 }
 
-// Button click
-drawButton.addEventListener("click", function () {
+addExpenseButton.addEventListener("click", function () {
 
-    if (drawHistory.length >= crew.length) {
+    const payer = paidBy.value;
+    const amount = Number(expenseAmount.value);
+    const description = expenseDescription.value.trim();
 
-        // Start a fresh round
-        drawHistory = [];
-        saveDrawHistory();
+    const selectedFriends = Array.from(
+        splitBetween.selectedOptions
+    ).map(option => option.value);
 
-        treatDisplay.textContent = "?????";
-        drawButton.textContent = "PICK A NAME";
-
+    if (!payer || !amount || amount <= 0 || !description) {
+        expenseMessage.textContent =
+            "Please fill all expense details correctly.";
+        expenseMessage.style.color = "#e31837";
         return;
     }
 
-    pickLuckyFriend();
+    if (selectedFriends.length === 0) {
+        expenseMessage.textContent =
+            "Please select at least one friend for splitting.";
+        expenseMessage.style.color = "#e31837";
+        return;
+    }
+
+    const newExpense = {
+        paidBy: payer,
+        amount: amount,
+        description: description,
+        splitBetween: selectedFriends,
+        date: new Date().toLocaleDateString("en-IN")
+    };
+
+    expenses.push(newExpense);
+
+    saveExpenses();
+    renderExpenses();
+
+    paidBy.value = "";
+    expenseAmount.value = "";
+    expenseDescription.value = "";
+
+    Array.from(splitBetween.options).forEach(option => {
+        option.selected = false;
+    });
+
+    expenseMessage.textContent = "Expense added successfully!";
+    expenseMessage.style.color = "green";
 });
 
-// Restore completed round after refresh
-if (drawHistory.length >= crew.length) {
-    treatDisplay.textContent = "ALL DONE!";
-    drawButton.textContent = "START NEW ROUND";
-}
+renderExpenses();
 
 // ===================================
-// END OF LUCKY DRAW
+// END OF EXPENSE SYSTEM
 // ===================================
